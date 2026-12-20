@@ -10,6 +10,18 @@ Nothing in this documentation constitutes financial advice, investment advice, t
 
 Sections marked **Planned** or **Roadmap** (such as LOG Studio contracts, Market bonding-curve graduation, liquidity farming emissions, `xLOG` escrowed fee sharing, and third-party Bitcoin/Ethereum bridge adapters) represent architectural designs and development objectives. Protocol parameters, launch schedules, emission splits, and contract architectures remain subject to security audits, governance review, and technical iteration prior to mainnet deployment.
 
+```mermaid
+flowchart LR
+    A["Planned / Roadmap feature"] --> G
+    subgraph G["Subject to"]
+        direction TB
+        B["Security audits"]
+        C["Governance review"]
+        D["Technical iteration"]
+    end
+    G --> E["Mainnet deployment"]
+```
+
 ## 3. Non-Custodial Software
 
 LOG Chain validators, RPC operators, DEX smart contracts (`UniswapV2Factory`, `UniswapV2Router02`, `WLOG`), and open-source frontends operate on a non-custodial basis. Users retain sole control and responsibility over their private keys, seed phrases, wallet approvals, and transaction signatures. Compromised keys or irreversible on-chain transactions cannot be reversed by contributors or operators.

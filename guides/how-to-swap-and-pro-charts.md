@@ -2,7 +2,7 @@
 
 **LOG Swap** ([https://swap.uselog.xyz](https://swap.uselog.xyz)) combines instant AMM execution with professional real-time market charting powered by the Central Asset & Market Data Service.
 
----
+***
 
 ## 1. Executing a Token Swap
 
@@ -19,21 +19,33 @@
    * For ERC-20 input tokens (`USDC`, `MUZ`, etc.) on your first trade, sign a one-time ERC-20 `approve()` transaction for the router contract, then confirm the `swap` transaction.
    * Native `LOG` swaps execute in a single transaction with zero prior approval required.
 
----
+```mermaid
+flowchart TB
+    A["Connect wallet<br/>switch to LOG Chain 76401"] --> B["Choose You Pay and You Receive tokens"]
+    B --> C["Review the quote<br/>USD value · price impact · minimum received · 0.30% LP fee"]
+    C --> D["Optional: set slippage and deadline"]
+    D --> E{"Paying with native LOG?"}
+    E -->|"yes"| F["One swap transaction<br/>no approval needed"]
+    E -->|"no, ERC-20 input"| G["First trade only:<br/>one-time approve() for the router"] --> F
+    F --> H["Swap confirmed"]
+```
+
+***
 
 ## 2. Reading Pro Charts & Market Analytics
 
 LOG Swap embeds interactive **TradingView Lightweight Charts** directly alongside the swap terminal:
+
 * **Timeframe Switching:** Toggle candle/line history intervals (`1m`, `15m`, `1h`, `4h`, `1d`) streamed from `GET /api/prices/history/{addressOrId}`.
 * **Live WebSocket Updates:** Active price ticks and 24-hour percentage badges refresh automatically over `wss://swap.uselog.xyz/ws/prices` without manual page reloads.
 * **Pool Depth & Price Confidence:** View pool liquidity in USD and verify whether a token carries **`high`**, **`medium`**, or **`low`** pricing confidence before committing large trades.
 
----
+***
 
 ## 3. Troubleshooting Swaps
 
-| Symptom | Cause & Resolution |
-| :--- | :--- |
-| **`INSUFFICIENT_OUTPUT_AMOUNT`** | Pool reserves shifted faster than your slippage tolerance; slightly raise slippage or split large trades. |
-| **Insufficient Gas Balance** | Keep a small amount of native `LOG` (`0.05 LOG`+) reserved when swapping 100% of a token or wrapping `LOG` into `WLOG`. |
+| Symptom                             | Cause & Resolution                                                                                                                                    |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`INSUFFICIENT_OUTPUT_AMOUNT`**    | Pool reserves shifted faster than your slippage tolerance; slightly raise slippage or split large trades.                                             |
+| **Insufficient Gas Balance**        | Keep a small amount of native `LOG` (`0.05 LOG`+) reserved when swapping 100% of a token or wrapping `LOG` into `WLOG`.                               |
 | **Token Missing from Default List** | Paste the EIP-55 contract address into the search modal; the registry automatically resolves on-chain ERC-20 metadata (`symbol`, `decimals`, `name`). |

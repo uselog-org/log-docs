@@ -4,11 +4,12 @@ Security is foundational to **LOG Chain (`logchain-1` / `76401`)**, its Cosmos E
 
 We welcome security researchers, auditors, and white-hat developers to responsibly disclose potential vulnerabilities.
 
----
+***
 
 ## Scope
 
 ### In-Scope Systems
+
 1. **Protocol & Node Software (`uselog-org/log-chain`):**
    * Consensus-breaking bugs, chain-halt vectors, double-spend / state-corruption issues, EVM/Cosmos state-transition discrepancies, gas metering bypasses, and `x/erc20` / IBC asset conversion bugs.
 2. **Smart Contracts (Live Mainnet & Upcoming V2 Modules):**
@@ -17,23 +18,24 @@ We welcome security researchers, auditors, and white-hat developers to responsib
    * Severe authentication bypasses, stored XSS in asset/NFT metadata ingestion, SVG sanitization escapes, or arbitrary oracle manipulation in `swap.uselog.xyz/api/*`.
 
 ### Out-of-Scope
+
 * Volumetric DDoS / flooding attacks against public RPC or frontend endpoints.
 * Social engineering, phishing, or third-party infrastructure outside `uselog.xyz`.
 * Findings requiring already-compromised validator private keys or admin credentials.
 * Theoretical issues in unverified third-party tokens deployed by external users.
 
----
+***
 
 ## Severity Classification
 
-| Severity | Examples |
-| :--- | :--- |
-| **Critical** | Direct theft of user/LP funds, unauthorized minting of native `LOG` or `IBC USDC`, network-wide chain halt, private-key/signing compromise |
-| **High** | Temporary freezing of user funds, bypassing verification or metadata overwrite protection, significant oracle price manipulation |
-| **Medium** | Griefing vectors, broken invariant without direct fund loss, non-trivial API/RPC denial-of-service |
-| **Low / Informational** | Best-practice improvements, edge-case UI inaccuracies, non-exploitable informational disclosures |
+| Severity                | Examples                                                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Critical**            | Direct theft of user/LP funds, unauthorized minting of native `LOG` or `IBC USDC`, network-wide chain halt, private-key/signing compromise |
+| **High**                | Temporary freezing of user funds, bypassing verification or metadata overwrite protection, significant oracle price manipulation           |
+| **Medium**              | Griefing vectors, broken invariant without direct fund loss, non-trivial API/RPC denial-of-service                                         |
+| **Low / Informational** | Best-practice improvements, edge-case UI inaccuracies, non-exploitable informational disclosures                                           |
 
----
+***
 
 ## How to Report Responsibly
 
@@ -47,3 +49,12 @@ Please **do not** disclose unpatched vulnerabilities publicly on GitHub Issues, 
 3. Submit privately via **GitHub Security Advisories** on the relevant repository under [https://github.com/uselog-org](https://github.com/uselog-org) or contact the core engineering team directly via [join.uselog.xyz/developers](https://join.uselog.xyz/developers) (indicate **"SECURITY DISCLOSURE"**).
 
 Responsible disclosures verified as valid and previously unknown are prioritized immediately for remediation and eligible for ecosystem security recognition and bounty rewards calibrated to severity and impact.
+
+```mermaid
+flowchart LR
+    A["Find a potential vulnerability"] --> B["Reproduce locally or on an isolated devnet<br/>never test on user funds"]
+    B --> C["Prepare the report<br/>component · PoC · impact · suggested fix"]
+    C --> D["Submit privately<br/>GitHub Security Advisory or join.uselog.xyz/developers"]
+    D --> E["Verified as valid and previously unknown<br/>prioritized for remediation"]
+    E --> F["Security recognition and bounty<br/>calibrated to severity"]
+```
