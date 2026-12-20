@@ -1,3 +1,16 @@
+---
+description: >-
+  How assets reach LOG Chain: the live Injective IBC bridge and the planned
+  Ethereum (V2) and Bitcoin (V3) bridges.
+keywords:
+  - IBC
+  - Injective
+  - USDC bridge
+  - Ethereum bridge
+  - Bitcoin
+icon: bridge
+---
+
 # Cross-Chain Bridges (IBC, Ethereum & Bitcoin)
 
 LOG Chain is designed from day one as an interoperable liquidity hub bridging **Cosmos IBC ecosystems**, **Ethereum / EVM networks**, and **Bitcoin** into one unified settlement environment.
@@ -16,6 +29,10 @@ flowchart LR
 ***
 
 ## 1. Cosmos IBC Bridge (Live on Mainnet)
+
+{% hint style="success" %}
+**Live on Mainnet.** The Injective IBC channel is active today.
+{% endhint %}
 
 Because LOG Chain natively integrates Cosmos SDK (`x/ibc`, `ibc-go`) with `x/erc20` conversion middleware, assets transferred over Inter-Blockchain Communication (IBC) work seamlessly across both Cosmos modules and EVM smart contracts (MetaMask, LOG Swap, Blockscout).
 
@@ -45,11 +62,17 @@ sequenceDiagram
     E-->>U: Canonical ERC-20 (e.g. USDC), tradable immediately
 ```
 
-> \[!NOTE] Registered IBC ERC-20 assets such as `USDC` (`0xdC283faA69626Bd371C18cCD0f60f1714b1790b8`) are automatically classified by the LOG Asset Registry with `asset_type = 'ibc'` and indexed alongside native ERC-20s.
+{% hint style="info" %}
+Registered IBC ERC-20 assets such as `USDC` (`0xdC283faA69626Bd371C18cCD0f60f1714b1790b8`) are automatically classified by the LOG Asset Registry with `asset_type = 'ibc'` and indexed alongside native ERC-20s.
+{% endhint %}
 
 ***
 
 ## 2. Ethereum & EVM Canonical Bridge (Planned — V2)
+
+{% hint style="warning" %}
+**Planned for V2.** This bridge is not live on mainnet yet.
+{% endhint %}
 
 To attract native Ethereum liquidity (`ETH`, `USDC`, `USDT`, `WBTC`) without fragmenting token standards, LOG Chain V2 introduces a dedicated EVM canonical bridge architecture:
 
@@ -61,6 +84,10 @@ To attract native Ethereum liquidity (`ETH`, `USDC`, `USDT`, `WBTC`) without fra
 ***
 
 ## 3. Bitcoin Liquidity Integration (Planned — V3)
+
+{% hint style="warning" %}
+**Planned for V3.** This bridge is not live on mainnet yet.
+{% endhint %}
 
 LOG Chain V3 expands bridge support to native Bitcoin liquidity:
 

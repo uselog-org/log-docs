@@ -1,3 +1,16 @@
+---
+description: >-
+  How to add and remove liquidity, create a new trading pair, and set a safe
+  initial price on LOG Swap.
+keywords:
+  - add liquidity
+  - remove liquidity
+  - create pool
+  - LP tokens
+  - createPair
+icon: water
+---
+
 # How to Create Pools & Provide Liquidity
 
 Anyone can provide liquidity to existing markets on [LOG Swap](https://swap.uselog.xyz) or deploy permissionless AMM pools via the verified `UniswapV2Factory` (`0x9a5979ECB335e8CDdA610ED13814D34926F2Ffa7`).
@@ -19,11 +32,37 @@ flowchart TB
 
 ## 1. Adding Liquidity to an Existing Pool
 
-1. Open [swap.uselog.xyz](https://swap.uselog.xyz) and select the **Pools** tab.
-2. Choose an active market (for example, `USDC / WLOG` or `MUZ / WLOG`) and click **Add Liquidity**.
-3. Enter the desired deposit amount for Token A; LOG Swap automatically calculates the proportional reserve amount for Token B based on the current pool ratio.
-4. Approve spending for any ERC-20 tokens involved (native `LOG` wraps seamlessly via `addLiquidityETH` on `UniswapV2Router02`).
-5. Confirm **Supply**. You immediately receive **`UNI-V2` LP tokens** representing your share of pool reserves and **0.30% swap fee revenue**.
+{% stepper %}
+{% step %}
+### Open the Pools tab
+
+Open [swap.uselog.xyz](https://swap.uselog.xyz) and select the **Pools** tab.
+{% endstep %}
+
+{% step %}
+### Choose a market
+
+Choose an active market (for example, `USDC / WLOG` or `MUZ / WLOG`) and click **Add Liquidity**.
+{% endstep %}
+
+{% step %}
+### Enter the deposit amount
+
+Enter the desired deposit amount for Token A; LOG Swap automatically calculates the proportional reserve amount for Token B based on the current pool ratio.
+{% endstep %}
+
+{% step %}
+### Approve spending
+
+Approve spending for any ERC-20 tokens involved (native `LOG` wraps seamlessly via `addLiquidityETH` on `UniswapV2Router02`).
+{% endstep %}
+
+{% step %}
+### Confirm Supply
+
+Confirm **Supply**. You immediately receive **`UNI-V2` LP tokens** representing your share of pool reserves and **0.30% swap fee revenue**.
+{% endstep %}
+{% endstepper %}
 
 ***
 
@@ -31,23 +70,66 @@ flowchart TB
 
 If no pair currently exists for two ERC-20 assets (or `<Token> / WLOG`):
 
-1. Ensure you hold liquidity for both sides of the pair, plus `LOG` for gas.
-2. Select **Create Pool / Add Liquidity** on LOG Swap (or call `UniswapV2Factory.createPair(tokenA, tokenB)` directly).
-3. **Set the Initial Price Ratio Carefully:**
-   * On first deposit, **you define the initial pool price** (`price = reserveB / reserveA`).
-   * Verify USD parity against external markets before confirming; an incorrect initial ratio allows arbitrageurs to immediately rebalance against your deposit.
-4. Upon the first `PairCreated` event and `Mint`:
-   * The LOG Asset Discovery Scanner indexes the new LP contract (`UNI-V2`) within seconds.
-   * Once pool TVL meets minimum liquidity thresholds, the Central Price Engine begins computing derived USD valuations automatically.
+{% stepper %}
+{% step %}
+### Prepare both sides
+
+Ensure you hold liquidity for both sides of the pair, plus `LOG` for gas.
+{% endstep %}
+
+{% step %}
+### Create the pool
+
+Select **Create Pool / Add Liquidity** on LOG Swap (or call `UniswapV2Factory.createPair(tokenA, tokenB)` directly).
+{% endstep %}
+
+{% step %}
+### Set the initial price ratio carefully
+
+{% hint style="warning" %}
+On first deposit, **you define the initial pool price** (`price = reserveB / reserveA`). Verify USD parity against external markets before confirming; an incorrect initial ratio allows arbitrageurs to immediately rebalance against your deposit.
+{% endhint %}
+{% endstep %}
+
+{% step %}
+### Wait for indexing
+
+Upon the first `PairCreated` event and `Mint`:
+
+* The LOG Asset Discovery Scanner indexes the new LP contract (`UNI-V2`) within seconds.
+* Once pool TVL meets minimum liquidity thresholds, the Central Price Engine begins computing derived USD valuations automatically.
+{% endstep %}
+{% endstepper %}
 
 ***
 
 ## 3. Removing Liquidity
 
-1. Open **Pools -> Your Positions** on [swap.uselog.xyz](https://swap.uselog.xyz).
-2. Choose the percentage of LP tokens (`25%`, `50%`, `75%`, `MAX`) you want to withdraw.
-3. Approve `UniswapV2Router02` to spend your `UNI-V2` LP tokens if prompted, then execute **Remove Liquidity**.
-4. Your wallet receives both underlying tokens in proportion to current pool reserves, including accumulated `0.30%` swap fees.
+{% stepper %}
+{% step %}
+### Open your positions
+
+Open **Pools -> Your Positions** on [swap.uselog.xyz](https://swap.uselog.xyz).
+{% endstep %}
+
+{% step %}
+### Choose an amount
+
+Choose the percentage of LP tokens (`25%`, `50%`, `75%`, `MAX`) you want to withdraw.
+{% endstep %}
+
+{% step %}
+### Approve and remove
+
+Approve `UniswapV2Router02` to spend your `UNI-V2` LP tokens if prompted, then execute **Remove Liquidity**.
+{% endstep %}
+
+{% step %}
+### Receive your tokens
+
+Your wallet receives both underlying tokens in proportion to current pool reserves, including accumulated `0.30%` swap fees.
+{% endstep %}
+{% endstepper %}
 
 ***
 

@@ -1,3 +1,10 @@
+---
+description: >-
+  How LOG Chain runs Cosmos and Ethereum transactions in one block, with
+  CometBFT finality, EIP-1559 fees and full JSON-RPC support.
+icon: microchip
+---
+
 # Cosmos EVM Execution & Consensus
 
 LOG Chain (`logchain-1` / EVM `76401`) runs **Cosmos SDK `v0.54.3`**, **CometBFT `v0.39.0`**, **IBC-Go `v10.0.0`**, and the **Cosmos EVM (`x/vm`)** execution environment inside a single unified state machine.

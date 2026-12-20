@@ -1,3 +1,16 @@
+---
+description: >-
+  Plain-language definitions of LOG Chain terms such as alog, WLOG, xLOG, IBC,
+  bonding curve and price confidence.
+keywords:
+  - alog
+  - xLOG
+  - WLOG
+  - bonding curve
+  - price confidence
+icon: book-bookmark
+---
+
 # Glossary
 
 ```mermaid

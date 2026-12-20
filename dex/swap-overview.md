@@ -1,3 +1,10 @@
+---
+description: >-
+  LOG Swap is the DEX on LOG Chain: token swaps, Pro charts, liquidity pools and
+  analytics, live on mainnet.
+icon: chart-line
+---
+
 # LOG Swap Overview
 
 **LOG Swap** (`https://swap.uselog.xyz`) is the flagship decentralized exchange, automated market maker (AMM), and live market-analytics interface of LOG Chain _(Live on Mainnet)_.

@@ -1,3 +1,16 @@
+---
+description: >-
+  How LOG Swap prices trades: constant-product formula, multi-hop routing, fees,
+  slippage protection and native LOG handling.
+keywords:
+  - slippage
+  - swap fee
+  - 0.30%
+  - multi-hop
+  - amountOutMin
+icon: calculator
+---
+
 # AMM Mechanics, Quotes & Slippage
 
 LOG Swap's live V1 execution engine uses a battle-tested **Constant Product Automated Market Maker (`UniswapV2`)** architecture deployed on EVM `76401`, with a future V2 **Concentrated Liquidity (CLMM)** tier planned alongside LOG Studio.

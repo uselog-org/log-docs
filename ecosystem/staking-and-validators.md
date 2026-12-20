@@ -1,3 +1,16 @@
+---
+description: >-
+  How proof-of-stake works on LOG Chain: bonding, voting power, rewards,
+  slashing and how to become a validator.
+keywords:
+  - staking
+  - delegate
+  - validator
+  - slashing
+  - unjail
+icon: lock
+---
+
 # Proof-of-Stake & Validators
 
 LOG Chain operates a Byzantine Fault Tolerant (BFT) Proof-of-Stake (PoS) consensus layer powered by **CometBFT** and the **Cosmos SDK** staking and slashing modules (`x/staking`, `x/slashing`, `x/distribution`), tightly coupled with an Ethereum Virtual Machine (`x/vm`) execution environment.

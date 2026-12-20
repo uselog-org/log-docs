@@ -1,3 +1,16 @@
+---
+description: >-
+  How LOG Chain discovers assets automatically and prices them in USD, with
+  confidence levels and live price streams.
+keywords:
+  - asset registry
+  - USD price
+  - price confidence
+  - oracle
+  - token logos
+icon: database
+---
+
 # Central Asset Registry & USD Price Engine
 
 One of the primary failure points in emerging blockchains is fragmented asset metadata: every DEX frontend, explorer, and portfolio app ends up hardcoding stale token lists, broken IPFS icons, and naive AMM spot prices that break when pools have shallow liquidity.

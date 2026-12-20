@@ -1,4 +1,15 @@
+---
+description: >-
+  How the Studio token factory, bonding-curve pricing and automatic graduation
+  into LOG Swap are designed to work.
+icon: industry
+---
+
 # Token Factory & Bonding Curve Graduation
+
+{% hint style="warning" %}
+**Status: Planned (V2 roadmap).** The Studio token factory and LOG Market bonding curves are not live on mainnet yet. Design details may change before launch; see the [Legal Disclaimer](../legal-disclaimer.md).
+{% endhint %}
 
 This document specifies the smart-contract mechanics powering **LOG Studio's Token Factory** and **LOG Market's Bonding Curve** system.
 

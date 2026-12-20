@@ -1,6 +1,21 @@
+---
+description: >-
+  How liquidity providers earn swap fees today and how planned V2 farming gauges
+  and xLOG boosts will add rewards.
+keywords:
+  - liquidity mining
+  - farming
+  - LP rewards
+  - yield
+  - impermanent loss
+icon: droplet
+---
+
 # Liquidity Mining & Farming
 
-> \[!NOTE] **Status:** Core AMM pairs and LP tokens are **Live on Mainnet**. Incentivized Farming Pools, Reward Gauges, and Boosted Emissions are part of the **LOG Ecosystem V2 Roadmap**.
+{% hint style="info" %}
+**Status:** Core AMM pairs and LP tokens are **Live on Mainnet**. Incentivized Farming Pools, Reward Gauges, and Boosted Emissions are part of the **LOG Ecosystem V2 Roadmap**.
+{% endhint %}
 
 ***
 

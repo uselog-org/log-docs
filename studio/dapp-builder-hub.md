@@ -1,4 +1,15 @@
+---
+description: >-
+  Planned ready-made dApp templates in LOG Studio: LP kits, farms, staking,
+  vesting, NFT drops and DAO multisigs.
+icon: cubes
+---
+
 # Ready-Made dApp Studio Hub
+
+{% hint style="warning" %}
+**Status: Planned (V2 roadmap).** These templates are not live on mainnet yet. Design details may change before launch; see the [Legal Disclaimer](../legal-disclaimer.md).
+{% endhint %}
 
 Beyond token minting, **LOG Studio** aims to become a modular **dApp deployment studio**—giving founders, DAOs, creators, and hackathon teams audited smart-contract templates paired with customizable frontend kits.
 
@@ -40,3 +51,5 @@ flowchart LR
 * **Write Once, Reach Two Ecosystems:** Every Studio dApp runs natively on Solidity (`76401`) while accepting bridged Cosmos IBC assets (`USDC`, etc.) and Ethereum/Bitcoin bridged liquidity.
 * **Zero Oracle Boilerplate:** Frontends generated via Studio connect automatically to `wss://swap.uselog.xyz/ws/prices` and `/api/assets/tokens` for real-time USD valuations and logos.
 * **Direct Grant Pipeline:** Teams deploying novel templates or flagship consumer dApps inside LOG Studio can apply for builder grants at **`https://join.uselog.xyz/developers`**.
+
+<a href="https://join.uselog.xyz/developers" class="button primary" data-icon="rocket">Apply for a builder grant</a>

@@ -1,3 +1,10 @@
+---
+description: >-
+  The five ecosystem tokens, LOG, WLOG, xLOG, MUZ and LUSD, what each does and
+  which are live or planned.
+icon: coins
+---
+
 # Five-Token Ecosystem Architecture
 
 LOG Chain employs a **Dual-Role + Utility Suite** token model inspired by proven Cosmos PoS chains and high-efficiency DeFi ecosystems (such as Sui/Cetus `xCETUS` escrowed governance). Rather than overloading a single volatile asset with conflicting responsibilities (gas, staking, governance, AMM wrapping, launch pairing, and unit-of-account pricing), responsibilities are cleanly separated across five complementary assets.

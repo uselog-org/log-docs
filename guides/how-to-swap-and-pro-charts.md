@@ -1,3 +1,16 @@
+---
+description: >-
+  Step-by-step guide to swapping tokens on LOG Swap, reading Pro charts and
+  fixing common swap errors.
+keywords:
+  - swap tokens
+  - slippage
+  - pro charts
+  - approve
+  - INSUFFICIENT_OUTPUT_AMOUNT
+icon: repeat
+---
+
 # How to Swap & Use Pro Charts
 
 **LOG Swap** ([https://swap.uselog.xyz](https://swap.uselog.xyz)) combines instant AMM execution with professional real-time market charting powered by the Central Asset & Market Data Service.
@@ -6,18 +19,40 @@
 
 ## 1. Executing a Token Swap
 
-1. **Connect Your Wallet:** Navigate to [swap.uselog.xyz](https://swap.uselog.xyz), click **Connect Wallet**, and approve switching to **LOG Chain (Chain ID `76401`)**.
-2. **Select Input & Output Tokens:**
-   * Click the **You Pay** token selector to pick from native `LOG`, `WLOG`, `USDC`, `MUZ`, or any auto-discovered ERC-20 token in the Central Asset Registry.
-   * Click the **You Receive** token selector to choose your target asset (or paste any verified contract address).
-3. **Enter Amount & Inspect Quote:**
-   * LOG Swap automatically computes optimal multi-hop routing through `UniswapV2Router02` (`0x670C9835D44cF26365406cE0E3667984e9e4ed3F`) — wrapping/unwrapping `LOG <-> WLOG` transparently when needed.
-   * Inspect **USD equivalent values**, **price impact**, **minimum received**, and **0.30% LP fee** before confirming.
-4. **Adjust Slippage & Deadline (Optional):**
-   * Click the **Slippage / Settings** gear icon to set custom slippage tolerance (e.g., `0.5%`, `1.0%`, or custom) and transaction deadline.
-5. **Approve & Swap:**
-   * For ERC-20 input tokens (`USDC`, `MUZ`, etc.) on your first trade, sign a one-time ERC-20 `approve()` transaction for the router contract, then confirm the `swap` transaction.
-   * Native `LOG` swaps execute in a single transaction with zero prior approval required.
+{% stepper %}
+{% step %}
+### Connect Your Wallet
+
+Navigate to [swap.uselog.xyz](https://swap.uselog.xyz), click **Connect Wallet**, and approve switching to **LOG Chain (Chain ID `76401`)**.
+{% endstep %}
+
+{% step %}
+### Select Input & Output Tokens
+
+* Click the **You Pay** token selector to pick from native `LOG`, `WLOG`, `USDC`, `MUZ`, or any auto-discovered ERC-20 token in the Central Asset Registry.
+* Click the **You Receive** token selector to choose your target asset (or paste any verified contract address).
+{% endstep %}
+
+{% step %}
+### Enter Amount & Inspect Quote
+
+* LOG Swap automatically computes optimal multi-hop routing through `UniswapV2Router02` (`0x670C9835D44cF26365406cE0E3667984e9e4ed3F`) — wrapping/unwrapping `LOG <-> WLOG` transparently when needed.
+* Inspect **USD equivalent values**, **price impact**, **minimum received**, and **0.30% LP fee** before confirming.
+{% endstep %}
+
+{% step %}
+### Adjust Slippage & Deadline (Optional)
+
+Click the **Slippage / Settings** gear icon to set custom slippage tolerance (e.g., `0.5%`, `1.0%`, or custom) and transaction deadline.
+{% endstep %}
+
+{% step %}
+### Approve & Swap
+
+* For ERC-20 input tokens (`USDC`, `MUZ`, etc.) on your first trade, sign a one-time ERC-20 `approve()` transaction for the router contract, then confirm the `swap` transaction.
+* Native `LOG` swaps execute in a single transaction with zero prior approval required.
+{% endstep %}
+{% endstepper %}
 
 ```mermaid
 flowchart TB

@@ -1,3 +1,11 @@
+---
+description: >-
+  Informational-only notice: no financial advice, roadmap features are
+  forward-looking, software is non-custodial, and prices carry confidence
+  labels.
+icon: scale-balanced
+---
+
 # Legal Disclaimer
 
 The information published in the LOG Chain documentation (`log-docs`), including protocol specifications, smart contract interfaces, tokenomics models, roadmap modules, fee distributions, and financial mechanisms, is provided strictly for **informational and educational purposes only**.

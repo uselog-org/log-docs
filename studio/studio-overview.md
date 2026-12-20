@@ -1,4 +1,15 @@
+---
+description: >-
+  LOG Studio and LOG Market take a token from idea to bonding-curve launch to a
+  live LOG Swap pool. Planned for V2.
+icon: wand-magic-sparkles
+---
+
 # LOG Studio & Market Overview
+
+{% hint style="warning" %}
+**Status: Planned (V2 roadmap).** LOG Studio and LOG Market are not live on mainnet yet. Design details may change before launch; see the [Legal Disclaimer](../legal-disclaimer.md).
+{% endhint %}
 
 **LOG Studio & Market** transforms LOG Chain from a passive smart-contract ledger into a complete **creator and builder launch factory**. Modeled on the speed of modern consumer launchpads (like Solana token markets) and combined with Sui-grade DeFi UX and EVM composability, Studio + Market connects creation, price discovery, DEX liquidity, and application templates in a single pipeline.
 

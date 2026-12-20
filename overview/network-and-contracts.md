@@ -1,3 +1,19 @@
+---
+description: >-
+  Chain IDs, public endpoints, verified contract addresses and IBC channels for
+  LOG Chain mainnet (EVM chain ID 76401).
+keywords:
+  - chain id
+  - '76401'
+  - rpc url
+  - contract addresses
+  - endpoints
+  - logchain-1
+  - WLOG address
+  - IBC channel
+icon: network-wired
+---
+
 # Network Coordinates & Contracts
 
 Canonical production parameters and verified smart-contract deployments for **LOG Chain Mainnet**. Always double-check Chain ID and contract addresses before signing transactions.

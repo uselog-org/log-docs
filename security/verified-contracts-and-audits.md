@@ -1,3 +1,16 @@
+---
+description: >-
+  Official verified contract addresses on LOG Chain and how the price engine
+  guards against fake tokens and manipulation.
+keywords:
+  - contract addresses
+  - fake token
+  - USDC address
+  - scam
+  - verified
+icon: circle-check
+---
+
 # Verified Contracts & Price Safety
 
 Every canonical protocol contract on **LOG Chain Mainnet (`76401`)** is publicly source-verified on **Blockscout** ([https://scan.uselog.xyz](https://scan.uselog.xyz)) so users, wallets, and security researchers can inspect exact bytecode and source logic before interacting.
@@ -17,7 +30,9 @@ Every canonical protocol contract on **LOG Chain Mainnet (`76401`)** is publicly
 | **`MUZ / WLOG` Pair (`UNI-V2`)**  | `0xFAbd7005CB1A913Ca960f9e5A14137191Da1A806` | Verified on `scan.uselog.xyz` |
 | **`USDC / WLOG` Pair (`UNI-V2`)** | `0xcb6aa912AEd3DDe3515f9A9b1d24F482d71b5D13` | Verified on `scan.uselog.xyz` |
 
-> \[!WARNING] **Always verify EIP-55 contract addresses against this list or `https://swap.uselog.xyz/api/token-list.json`.** Anyone can deploy an ERC-20 token with an arbitrary name or ticker such as `"USDC"` or `"LOG"`. Never rely solely on ticker symbols.
+{% hint style="danger" %}
+**Always verify EIP-55 contract addresses against this list or `https://swap.uselog.xyz/api/token-list.json`.** Anyone can deploy an ERC-20 token with an arbitrary name or ticker such as `"USDC"` or `"LOG"`. Never rely solely on ticker symbols.
+{% endhint %}
 
 ```mermaid
 flowchart TB

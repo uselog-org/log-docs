@@ -1,3 +1,17 @@
+---
+description: >-
+  Connect to LOG Chain with viem or Foundry, and use the public asset and market
+  data APIs.
+keywords:
+  - viem
+  - foundry
+  - api
+  - websocket
+  - token list
+  - verify contract
+icon: code
+---
+
 # Developer Quickstart & Public APIs
 
 LOG Chain provides 100% standard Ethereum JSON-RPC, WebSockets, Cosmos RPC/REST, and unified **Central Asset & Market Data APIs** so dApps, wallets, and bots can integrate without hardcoding contract lists or custom price math.
@@ -20,8 +34,8 @@ flowchart LR
 
 ## 1. EVM Quickstart (`viem` / `ethers.js` / Foundry)
 
-### `viem` Chain Definition
-
+{% tabs %}
+{% tab title="viem chain definition" %}
 ```ts
 import { defineChain } from 'viem';
 
@@ -46,9 +60,9 @@ export const logChain = defineChain({
   },
 });
 ```
+{% endtab %}
 
-### Deploy & Verify with Foundry
-
+{% tab title="Deploy & verify with Foundry" %}
 ```bash
 forge create src/MyToken.sol:MyToken \
   --rpc-url https://rpc.uselog.xyz \
@@ -59,6 +73,8 @@ forge verify-contract <DEPLOYED_ADDRESS> src/MyToken.sol:MyToken \
   --verifier blockscout \
   --verifier-url https://scan.uselog.xyz/api
 ```
+{% endtab %}
+{% endtabs %}
 
 ***
 
@@ -96,3 +112,5 @@ curl -s https://swap.uselog.xyz/api/token-list.json | jq .
 Creators who deploy an ERC-20, ERC-721, or ERC-1155 contract on LOG Chain can submit logos, descriptions, website URLs, and social links so all ecosystem apps automatically reflect verified project branding without code changes or frontend redeploys.
 
 * **Creator Intake & Builder Portal:** [https://join.uselog.xyz/developers](https://join.uselog.xyz/developers)
+
+<a href="https://join.uselog.xyz/developers" class="button primary" data-icon="rocket">Open the Builder Portal</a>

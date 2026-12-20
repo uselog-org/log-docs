@@ -1,3 +1,16 @@
+---
+description: >-
+  Hardware, ports, firewall rules and setup steps for running a LOG Chain node
+  or validator.
+keywords:
+  - run a node
+  - validator setup
+  - ports
+  - sentry node
+  - evmd
+icon: terminal
+---
+
 # Validator Node Guide
 
 This guide outlines hardware specifications, configuration parameters, operational security, and onboarding steps for running a **LOG Chain (`logchain-1` / EVM `76401`)** full node or validator.
@@ -53,18 +66,40 @@ flowchart LR
     class S,RN core
 ```
 
-> \[!WARNING] Never expose port `26657`, `8545`, or node key material (`priv_validator_key.json`) on public interfaces of an active consensus-signing validator. Use a Sentry Node architecture for DDoS isolation.
+{% hint style="danger" %}
+Never expose port `26657`, `8545`, or node key material (`priv_validator_key.json`) on public interfaces of an active consensus-signing validator. Use a Sentry Node architecture for DDoS isolation.
+{% endhint %}
 
 ***
 
 ## 4. Building & Joining the Network
 
-1. **Build the Binary:** Clone the public `uselog-org/log-chain` repository and run `make build` or `make install` with `CGO_ENABLED=1` to produce `evmd`.
-2.  **Initialize Node Home (`~/.evmd`):**
+{% stepper %}
+{% step %}
+### Build the Binary
 
-    ```bash
-    evmd init <moniker> --chain-id logchain-1
-    ```
-3. **Fetch Genesis & Configure Peers:** Download the canonical `genesis.json` from [cosmos-rpc.uselog.xyz/genesis](https://cosmos-rpc.uselog.xyz/genesis), configure `persistent_peers` in `config.toml`, and optionally enable CometBFT State Sync for rapid catch-up.
-4. **Apply for Validator Onboarding & Delegation Support:** Submit your node moniker, operator details, infrastructure profile, and contact information through the official onboarding intake:
-   * **Apply Online:** [https://join.uselog.xyz/validators](https://join.uselog.xyz/validators)
+Clone the public `uselog-org/log-chain` repository and run `make build` or `make install` with `CGO_ENABLED=1` to produce `evmd`.
+{% endstep %}
+
+{% step %}
+### Initialize Node Home (`~/.evmd`)
+
+```bash
+evmd init <moniker> --chain-id logchain-1
+```
+{% endstep %}
+
+{% step %}
+### Fetch Genesis & Configure Peers
+
+Download the canonical `genesis.json` from [cosmos-rpc.uselog.xyz/genesis](https://cosmos-rpc.uselog.xyz/genesis), configure `persistent_peers` in `config.toml`, and optionally enable CometBFT State Sync for rapid catch-up.
+{% endstep %}
+
+{% step %}
+### Apply for Validator Onboarding & Delegation Support
+
+Submit your node moniker, operator details, infrastructure profile, and contact information through the official onboarding intake:
+
+<a href="https://join.uselog.xyz/validators" class="button primary" data-icon="server">Apply to become a validator</a>
+{% endstep %}
+{% endstepper %}

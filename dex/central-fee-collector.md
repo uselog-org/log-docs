@@ -1,4 +1,15 @@
+---
+description: >-
+  How the planned Centralized Fee Collector gathers protocol fees and splits
+  them 40/30/20/10 between stakers, burns, validators and grants.
+icon: vault
+---
+
 # Centralized Fee Collector
+
+{% hint style="warning" %}
+**Status: Planned (V2 roadmap).** This module is not live on mainnet yet. Design details may change before launch; see the [Legal Disclaimer](../legal-disclaimer.md).
+{% endhint %}
 
 A core design principle of the LOG ecosystem is that **protocol value capture must never remain scattered across disconnected products**. Instead of letting DEX swap fees, launchpad fees, bridge tolls, and dApp template royalties sit fragmented in separate contracts, all modules route protocol revenue into one audited **Centralized Fee Collector**.
 

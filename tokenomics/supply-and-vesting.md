@@ -1,3 +1,16 @@
+---
+description: >-
+  Target token allocation, vesting schedules and the fee flywheel that ties
+  usage to burns, staking yield and grants.
+keywords:
+  - allocation
+  - vesting
+  - cliff
+  - team tokens
+  - tokenomics
+icon: chart-pie
+---
+
 # Supply Allocation, Vesting & Flywheel
 
 LOG Chain adopts a **Community-First Tokenomics Model** designed to maximize long-term decentralization, validator security, developer adoption, and sustainable real-yield value capture rather than short-term insider extraction.

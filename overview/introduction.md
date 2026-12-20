@@ -1,3 +1,10 @@
+---
+description: >-
+  Why LOG Chain exists and its five ecosystem pillars, from the live core chain
+  and DEX to the planned Studio and Fee Collector.
+icon: lightbulb
+---
+
 # Introduction & Vision
 
 ## 1. What Problem LOG Chain Solves
