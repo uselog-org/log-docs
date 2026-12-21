@@ -8,32 +8,20 @@ icon: scale-balanced
 
 # Legal Disclaimer
 
-The information published in the LOG Chain documentation (`log-docs`), including protocol specifications, smart contract interfaces, tokenomics models, roadmap modules, fee distributions, and financial mechanisms, is provided strictly for **informational and educational purposes only**.
+This documentation is for information only.
 
-## 1. No Financial, Investment, or Legal Advice
+## No advice
 
-Nothing in this documentation constitutes financial advice, investment advice, trading recommendations, an offer or solicitation to buy or sell any digital asset, or a promise of future economic return. Digital assets and decentralized finance (DeFi) protocols involve substantial market, smart-contract, liquidity, and regulatory risk. Users should evaluate all parameters independently and consult qualified legal or tax professionals in their jurisdiction before interacting with on-chain contracts.
+Nothing here is financial, investment, legal or tax advice, an offer to buy or sell any asset, or a promise of future return. Digital assets and DeFi carry market, smart contract, liquidity and regulatory risk. Check every parameter yourself, and speak to a qualified professional where you live before you use any contract.
 
-## 2. Forward-Looking Statements & Roadmap Features
+## Planned features
 
-Sections marked **Planned** or **Roadmap** (such as LOG Studio contracts, Market bonding-curve graduation, liquidity farming emissions, `xLOG` escrowed fee sharing, and third-party Bitcoin/Ethereum bridge adapters) represent architectural designs and development objectives. Protocol parameters, launch schedules, emission splits, and contract architectures remain subject to security audits, governance review, and technical iteration prior to mainnet deployment.
+Sections marked as planned describe designs and goals, not live features. Parameters, schedules and contract designs may change after security audits and governance review, before any mainnet launch.
 
-```mermaid
-flowchart LR
-    A["Planned / Roadmap feature"] --> G
-    subgraph G["Subject to"]
-        direction TB
-        B["Security audits"]
-        C["Governance review"]
-        D["Technical iteration"]
-    end
-    G --> E["Mainnet deployment"]
-```
+## Non-custodial software
 
-## 3. Non-Custodial Software
+Validators, RPC operators, the LOG Swap contracts (`UniswapV2Factory`, `UniswapV2Router02`, `WLOG`) and the open-source frontends are non-custodial. You alone control your private keys, seed phrases and approvals. Lost keys and completed transactions cannot be reversed by contributors or operators.
 
-LOG Chain validators, RPC operators, DEX smart contracts (`UniswapV2Factory`, `UniswapV2Router02`, `WLOG`), and open-source frontends operate on a non-custodial basis. Users retain sole control and responsibility over their private keys, seed phrases, wallet approvals, and transaction signatures. Compromised keys or irreversible on-chain transactions cannot be reversed by contributors or operators.
+## Prices
 
-## 4. Oracle & Market Data Honesty Policy
-
-USD prices displayed across LOG Swap (`swap.uselog.xyz`), Blockscout (`scan.uselog.xyz`), and public APIs combine external market sources with on-chain DEX observations and carry explicit **confidence classifications** (`high`, `medium`, `low`, `unavailable`). Low-liquidity pool ratios are clearly flagged and never constitute an appraisal or guarantee of redeemable fiat value.
+USD prices on LOG Swap, Blockscout and the public APIs combine outside market sources with on-chain DEX data. Each price has a confidence level: `high`, `medium`, `low` or `unavailable`. A low-liquidity pool price is not a valuation, and it is not a promise that you can sell for that amount.

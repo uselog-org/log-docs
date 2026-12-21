@@ -1,98 +1,56 @@
 ---
-description: >-
-  How to responsibly report vulnerabilities in LOG Chain: scope, severity levels
-  and the private reporting process.
 keywords:
   - report vulnerability
   - responsible disclosure
   - security
   - severity
   - bounty
+description: >-
+  How to responsibly report vulnerabilities in LOG Chain: scope, severity levels
+  and the private reporting process.
 icon: bug
 ---
 
-# Bug Bounty & Responsible Disclosure
+# Bug Bounty
 
-Security is foundational to **LOG Chain (`logchain-1` / `76401`)**, its Cosmos EVM consensus layer, verified DEX contracts, Central Asset & Market Data Service, and upcoming **LOG Studio**, **xLOG**, and **Bridge** modules.
+We welcome reports from security researchers, auditors and white-hat developers. This covers LOG Chain (`logchain-1` / `76401`), the Cosmos EVM consensus layer, the verified DEX contracts, the asset and market data service, and the planned LOG Studio, xLOG and bridge modules.
 
-We welcome security researchers, auditors, and white-hat developers to responsibly disclose potential vulnerabilities.
+## In scope
 
-***
+**(1) Protocol and node software (`uselog-org/log-chain`)**
 
-## Scope
+Bugs that break consensus or halt the chain, double spends and state corruption, differences between EVM and Cosmos state transitions, gas metering bypasses, and `x/erc20` or IBC conversion bugs.
 
-{% columns %}
-{% column %}
-### In-Scope Systems
+**(2) Smart contracts (live and planned V2)**
 
-1. **Protocol & Node Software (`uselog-org/log-chain`):**
-   * Consensus-breaking bugs, chain-halt vectors, double-spend / state-corruption issues, EVM/Cosmos state-transition discrepancies, gas metering bypasses, and `x/erc20` / IBC asset conversion bugs.
-2. **Smart Contracts (Live Mainnet & Upcoming V2 Modules):**
-   * Verified DEX Router / Factory (`0x670C9835D44cF26365406cE0E3667984e9e4ed3F`, `0x9a5979ECB335e8CDdA610ED13814D34926F2Ffa7`), `WLOG`, and upcoming Token Studio / Bonding Curve / Fee Collector / Farming / Bridge contracts.
-3. **Public Infrastructure & Market Data APIs:**
-   * Severe authentication bypasses, stored XSS in asset/NFT metadata ingestion, SVG sanitization escapes, or arbitrary oracle manipulation in `swap.uselog.xyz/api/*`.
-{% endcolumn %}
+The DEX router and factory (`0x670C9835D44cF26365406cE0E3667984e9e4ed3F`, `0x9a5979ECB335e8CDdA610ED13814D34926F2Ffa7`), `WLOG`, and the planned Studio, bonding curve, Fee Collector, farming and bridge contracts.
 
-{% column %}
-### Out-of-Scope
+**(3) Public infrastructure and market data APIs**
 
-* Volumetric DDoS / flooding attacks against public RPC or frontend endpoints.
-* Social engineering, phishing, or third-party infrastructure outside `uselog.xyz`.
-* Findings requiring already-compromised validator private keys or admin credentials.
-* Theoretical issues in unverified third-party tokens deployed by external users.
-{% endcolumn %}
-{% endcolumns %}
+Severe authentication bypasses, stored XSS in asset or NFT metadata, SVG sanitization escapes, and oracle manipulation in `swap.uselog.xyz/api/*`.
 
-***
+## Out of scope
 
-## Severity Classification
+* Volumetric DDoS or flooding of public RPC or frontend endpoints.
+* Social engineering, phishing, and third-party infrastructure outside `uselog.xyz`.
+* Findings that need already-compromised validator keys or admin credentials.
+* Theoretical issues in unverified tokens deployed by other users.
 
-| Severity                | Examples                                                                                                                                   |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Critical**            | Direct theft of user/LP funds, unauthorized minting of native `LOG` or `IBC USDC`, network-wide chain halt, private-key/signing compromise |
-| **High**                | Temporary freezing of user funds, bypassing verification or metadata overwrite protection, significant oracle price manipulation           |
-| **Medium**              | Griefing vectors, broken invariant without direct fund loss, non-trivial API/RPC denial-of-service                                         |
-| **Low / Informational** | Best-practice improvements, edge-case UI inaccuracies, non-exploitable informational disclosures                                           |
+## Severity
 
-***
+| Severity            | Examples                                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Critical            | Direct theft of user or LP funds, unauthorized minting of native `LOG` or `IBC USDC`, a network-wide halt, key or signing compromise |
+| High                | Temporary freezing of user funds, bypassing verification or metadata protection, large oracle price manipulation                     |
+| Medium              | Griefing, a broken invariant without direct fund loss, non-trivial API or RPC denial of service                                      |
+| Low / Informational | Best-practice improvements, edge-case UI errors, informational findings that cannot be exploited                                     |
 
-## How to Report Responsibly
+## How to report
 
-{% hint style="danger" %}
-Please **do not** disclose unpatched vulnerabilities publicly on GitHub Issues, Discord, Telegram, or X/Twitter, and **never** test exploits against Mainnet funds belonging to users.
-{% endhint %}
+Do not disclose an unpatched vulnerability in public (GitHub Issues, Discord, Telegram or X), and never test exploits on mainnet funds that belong to users.
 
-{% stepper %}
-{% step %}
-### Reproduce safely
+1. Reproduce the issue locally or on an isolated devnet if you can.
+2. Write a short report with the affected component, contract or endpoint, step-by-step reproduction or a minimal proof of concept, the impact, and a suggested fix.
+3. Send it privately through GitHub Security Advisories on the relevant repository under [github.com/uselog-org](https://github.com/uselog-org), or contact the core team through [join.uselog.xyz/developers](https://join.uselog.xyz/developers) and write "SECURITY DISCLOSURE".
 
-Reproduce locally or against an isolated devnet whenever possible.
-{% endstep %}
-
-{% step %}
-### Prepare a concise report
-
-Include:
-
-* Affected component / contract / endpoint.
-* Step-by-step reproduction or minimal Proof-of-Concept (PoC).
-* Impact assessment and suggested remediation.
-{% endstep %}
-
-{% step %}
-### Submit privately
-
-Submit privately via **GitHub Security Advisories** on the relevant repository under [https://github.com/uselog-org](https://github.com/uselog-org) or contact the core engineering team directly via [join.uselog.xyz/developers](https://join.uselog.xyz/developers) (indicate **"SECURITY DISCLOSURE"**).
-{% endstep %}
-{% endstepper %}
-
-Responsible disclosures verified as valid and previously unknown are prioritized immediately for remediation and eligible for ecosystem security recognition and bounty rewards calibrated to severity and impact.
-
-```mermaid
-flowchart LR
-    A["Find a potential vulnerability"] --> B["Reproduce locally or on an isolated devnet<br/>never test on user funds"]
-    B --> C["Prepare the report<br/>component · PoC · impact · suggested fix"]
-    C --> D["Submit privately<br/>GitHub Security Advisory or join.uselog.xyz/developers"]
-    D --> E["Verified as valid and previously unknown<br/>prioritized for remediation"]
-    E --> F["Security recognition and bounty<br/>calibrated to severity"]
-```
+Valid, previously unknown reports are fixed first and are eligible for security recognition and bounty rewards based on severity and impact.

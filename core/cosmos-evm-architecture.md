@@ -5,49 +5,33 @@ description: >-
 icon: microchip
 ---
 
-# Cosmos EVM Execution & Consensus
+# Cosmos EVM
 
-LOG Chain (`logchain-1` / EVM `76401`) runs **Cosmos SDK `v0.54.3`**, **CometBFT `v0.39.0`**, **IBC-Go `v10.0.0`**, and the **Cosmos EVM (`x/vm`)** execution environment inside a single unified state machine.
+LOG Chain (`logchain-1`, EVM chain ID `76401`) runs Cosmos SDK `v0.54.3`, CometBFT `v0.39.0`, IBC-Go `v10.0.0` and the Cosmos EVM module (`x/vm`) in one state machine.
 
-***
+## Two interfaces, one chain
 
-## 1. Dual-Interface Architecture
+Cosmos transactions and Ethereum transactions run in the same blocks and are validated by the same validators. You can use Ethereum JSON-RPC tools (MetaMask, Foundry, Viem, Wagmi) or Cosmos tools (Keplr, Leap, Hermes, the CLI).
 
-Unlike rollups that bolt EVM compatibility onto a centralized sequencer or separate bridge contracts, LOG Chain executes Cosmos transactions and Ethereum transactions inside the **same block and validator consensus set**:
+* One balance. The `0x...` address on Blockscout and the `log1...` address on the Cosmos explorer read the same `alog` balance (BIP-44 `coin_type: 60`).
+* Instant finality. A transaction in a committed CometBFT block is final. There is no challenge window and no reorg.
+* `x/erc20`. Solidity contracts can use IBC tokens such as USDC through registered token pairs.
 
-```mermaid
-flowchart TB
-    E["Ethereum JSON-RPC client<br/>MetaMask · Foundry · Viem · Wagmi"] -->|"EIP-1559 / legacy tx"| A
-    C["Cosmos gRPC / REST<br/>Keplr · Leap · Hermes IBC · CLI"] -->|"MsgSend / MsgDelegate / IBC"| A
-    A["LOG Chain AnteHandler & mempool<br/>chain ID check (76401) · sequence · dynamic fee market"] --> B["CometBFT consensus engine<br/>Byzantine fault tolerant finality"]
-    B --> S["Unified state: x/vm + x/bank + x/erc20<br/>Solidity contracts · ERC-20 <-> IBC denom mapping"]
-```
+## Fees
 
-### Key Properties
+LOG Chain uses an EIP-1559 style base fee (`x/feemarket`). The base fee moves with block usage, up to a block gas limit of `60,000,000`.
 
-* **Single Account Balance (`alog`):** Whether you inspect an address from `scan.uselog.xyz` (EVM hex `0x...`) or `cosmos.explorer.uselog.xyz` (Bech32 `log1...`), both views read the exact same underlying `x/bank` `alog` ledger via BIP-44 `coin_type: 60`.
-* **Single-Slot Finality:** Transactions confirmed in a CometBFT block are finalized immediately—no 7-day optimistic challenge windows or probabilistic reorgs.
-* **Native Precompiles & `x/erc20`:** Standard Solidity contracts interact seamlessly with bridged Cosmos IBC tokens (such as IBC `USDC`) via registered `ERC20MinterBurnerDecimals` token pairs.
+Suggested gas prices for wallets:
 
-***
+* Low: `1.5 Gwei`
+* Standard: `2.5 Gwei`
+* High: `5.0 Gwei`
 
-## 2. Dynamic Fee Market (`x/feemarket`)
+## JSON-RPC and WebSocket
 
-LOG Chain implements EIP-1559 style dynamic base fees backed by the `x/feemarket` module:
+The RPC supports `eth_*`, `net_*`, `web3_*`, `txpool_*` and, where enabled, `debug_*`. `eth_subscribe` for logs and new heads works over `wss://ws.uselog.xyz`. It works with:
 
-* **Standard Base Fee:** Adjusts automatically with block gas utilization up to the block gas limit (`60,000,000` gas).
-* **Recommended Gas Steps (Wallets & Tooling):**
-  * Low: `1.5 Gwei`
-  * Standard / Average: `2.5 Gwei`
-  * High / Priority: `5.0 Gwei`
-
-***
-
-## 3. JSON-RPC & WebSocket Support
-
-Full Ethereum JSON-RPC compliance (`eth_*`, `net_*`, `web3_*`, `txpool_*`, `debug_*` where enabled, plus `eth_subscribe` logs and newHeads over `wss://ws.uselog.xyz`) ensures zero-friction compatibility with:
-
-* **MetaMask & WalletConnect / Reown AppKit**
-* **Viem & Wagmi (`logChain` definition)**
-* **Foundry (`forge`, `cast`, `anvil` fork) and Hardhat**
-* **Blockscout Indexing & Contract Verification** (`Sourcify` / EVM bytecode verification)
+* MetaMask and WalletConnect / Reown AppKit
+* Viem and Wagmi
+* Foundry and Hardhat
+* Blockscout indexing and contract verification

@@ -7,48 +7,52 @@
 
 ## <i class="fa-compass">:compass:</i> OVERVIEW
 
-* [Introduction & Vision](overview/introduction.md)
-* [Network Coordinates & Contracts](overview/network-and-contracts.md)
+* [Introduction](overview/introduction.md)
+* [Network & Contracts](overview/network-and-contracts.md)
 * [Glossary](overview/glossary.md)
 
 ## <i class="fa-gears">:gears:</i> CORE INFRASTRUCTURE
 
-* [Cosmos EVM Execution & Consensus](core/cosmos-evm-architecture.md)
-* [Central Asset Registry & USD Price Engine](core/asset-registry-and-pricing.md)
+* [Cosmos EVM](core/cosmos-evm-architecture.md)
+* [Asset Registry & Prices](core/asset-registry-and-pricing.md)
 
-## <i class="fa-arrow-right-arrow-left">:arrow-right-arrow-left:</i> LOG SWAP & FEE ARCHITECTURE
+## <i class="fa-arrow-right-arrow-left">:arrow-right-arrow-left:</i> LOG Swap
 
-* [LOG Swap Overview](dex/swap-overview.md)
-* [AMM Mechanics, Quotes & Slippage](dex/mechanics-and-fees.md)
-* [Centralized Fee Collector](dex/central-fee-collector.md)
+* [Overview](log-swap/swap-overview.md)
+* [Mechanics](log-swap/mechanics-and-fees.md)
+* [Fee Collector](log-swap/central-fee-collector.md)
 
-## <i class="fa-rocket">:rocket:</i> LOG STUDIO & MARKET
+## <i class="fa-rocket">:rocket:</i> LOG Studio
 
-* [LOG Studio & Market Overview](studio/studio-overview.md)
-* [Token Factory & Bonding Curve Graduation](studio/token-factory-and-bonding-curves.md)
-* [Ready-Made dApp Studio Hub](studio/dapp-builder-hub.md)
+* [Overview](log-studio/studio-overview.md)
+* [Token Factory](log-studio/token-factory-and-bonding-curves.md)
+* [dApp Templates](log-studio/dapp-builder-hub.md)
 
-## <i class="fa-layer-group">:layer-group:</i> STAKING, FARMS & BRIDGES
+## <i class="fa-layer-group">:layer-group:</i> Staking & Bridges
 
-* [Proof-of-Stake & Validators](ecosystem/staking-and-validators.md)
-* [Liquidity Mining & Farming](ecosystem/liquidity-mining-and-farms.md)
-* [Cross-Chain Bridges (IBC, Ethereum & Bitcoin)](ecosystem/bridges-ibc-eth-btc.md)
+* [Staking & Validators](staking-and-bridges/staking-and-validators.md)
+* [Liquidity Mining](staking-and-bridges/liquidity-mining-and-farms.md)
+* [Bridges](staking-and-bridges/bridges-ibc-eth-btc.md)
 
 ## <i class="fa-gem">:gem:</i> TOKENOMICS
 
-* [Five-Token Ecosystem Architecture](tokenomics/five-token-architecture.md)
-* [Supply Allocation, Vesting & Flywheel](tokenomics/supply-and-vesting.md)
+* [LOG](tokenomics/log.md)
+* [xLOG](tokenomics/xlog.md)
+* [Distribution & Schedule](tokenomics/supply-and-vesting.md)
+* [Other Tokens](tokenomics/five-token-architecture.md)
 
 ## <i class="fa-book-open">:book-open:</i> GUIDES
 
-* [Wallet Setup & Network Configuration](guides/wallet-and-faucet-setup.md)
-* [How to Swap & Use Pro Charts](guides/how-to-swap-and-pro-charts.md)
-* [How to Create Pools & Provide Liquidity](guides/how-to-provide-liquidity-and-create-pools.md)
-* [Validator Node Guide](guides/validator-node-guide.md)
-* [Developer Quickstart & Public APIs](guides/developer-api-and-contracts.md)
 * [FAQ](guides/faq.md)
+* [Add LOG Chain to Your Wallet](guides/wallet-and-faucet-setup.md)
+* [How to Swap](guides/how-to-swap-and-pro-charts.md)
+* [How to Add Liquidity](guides/how-to-provide-liquidity-and-create-pools.md)
+* [How to Remove Liquidity](guides/how-to-remove-liquidity.md)
+* [How to Create a New Pool](guides/how-to-create-a-new-pool.md)
+* [Run a Validator](guides/validator-node-guide.md)
+* [Developer Quickstart](guides/developer-api-and-contracts.md)
 
 ## <i class="fa-shield-halved">:shield-halved:</i> SECURITY
 
-* [Verified Contracts & Price Safety](security/verified-contracts-and-audits.md)
-* [Bug Bounty & Responsible Disclosure](security/bug-bounty.md)
+* [Verified Contracts](security/verified-contracts-and-audits.md)
+* [Bug Bounty](security/bug-bounty.md)

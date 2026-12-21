@@ -1,39 +1,28 @@
 ---
-description: >-
-  Plain-language definitions of LOG Chain terms such as alog, WLOG, xLOG, IBC,
-  bonding curve and price confidence.
 keywords:
   - alog
   - xLOG
   - WLOG
   - bonding curve
   - price confidence
+description: >-
+  Plain-language definitions of LOG Chain terms such as alog, WLOG, xLOG, IBC,
+  bonding curve and price confidence.
 icon: book-bookmark
 ---
 
 # Glossary
 
-```mermaid
-flowchart LR
-    LOG["LOG (native)<br/>1 LOG = 10^18 alog"] <-->|"1:1 wrap"| WLOG["WLOG"]
-    WLOG --> AMM["AMM pool<br/>x * y = k"]
-    AMM -->|"mints"| LP["LP token (UNI-V2)"]
-    BC["Bonding curve"] -->|"graduates into"| AMM
-    LOG -->|"locked into"| X["xLOG (planned)"]
-    FC["Centralized Fee Collector (planned)"] -->|"40% real yield"| X
-    PE["USD Price Engine"] -->|"emits"| C["Price Confidence<br/>high · medium · low · unavailable"]
-```
-
-* **AMM (Automated Market Maker):** Smart-contract liquidity pools (`x * y = k` constant-product model) enabling continuous, permissionless token swaps without traditional order books.
-* **`alog` (Atto-LOG):** The smallest indivisible denomination of `LOG` (`1 LOG = 10^18 alog`), used internally by Cosmos modules and EVM wei accounting.
-* **Band / Bonding Curve:** An automated pricing function inside LOG Market where token price rises programmatically along a mathematical curve as supply is purchased, graduating into an AMM pool once a liquidity threshold is reached.
-* **Central Asset Registry:** LOG Chain's canonical asset database at `swap.uselog.xyz/api/assets`, unifying ERC-20s, native `LOG`, wrapped assets, IBC vouchers, LP tokens, and NFTs.
-* **Centralized Fee Collector:** Planned treasury/router module aggregating protocol fees across LOG Swap, LOG Studio, Bridges, and Farming into transparent programmatic splits (`xLOG` yield, `LOG` buyback & burn, validator boost, grant treasury).
-* **CometBFT:** The Byzantine Fault Tolerant (BFT) consensus engine powering `logchain-1` with fast single-slot finality.
-* **Cosmos EVM:** The execution layer enabling Ethereum transactions (`0x...`), EIP-1559 gas fees, and Solidity smart contracts on top of Cosmos SDK state.
-* **IBC (Inter-Blockchain Communication):** Trust-minimized protocol enabling native token and message transfers between LOG Chain and external Cosmos appchains.
-* **LP Token (`UNI-V2`):** Fungible ERC-20 receipt token minted to liquidity providers representing proportional ownership of an AMM pool's reserves and accrued `0.30%` swap fees.
-* **Price Confidence:** Metadata flag (`high`, `medium`, `low`, `unavailable`) emitted by LOG Chain's USD Price Engine reflecting underlying liquidity depth and external oracle agreement.
-* **Slippage Tolerance:** Maximum acceptable price deviation between quote preview and on-chain execution (`0.1%`, `0.5%`, `1.0%`, or custom).
-* **`WLOG` (Wrapped LOG):** ERC-20 representation of native `LOG` (`0xDEA58ba8D4C6DDdf2795c75aCA45Cf97Df953584`) required for standardized smart-contract composability.
-* **`xLOG`:** Planned non-transferable escrowed governance and real-yield token minted by locking `LOG`, modeled on Sui DeFi's `xCETUS` escrow mechanics.
+* **AMM (automated market maker):** A smart contract pool that lets people swap tokens without an order book. LOG Swap uses the constant-product rule `x * y = k`.
+* **alog:** The smallest unit of LOG. 1 LOG = 10^18 alog.
+* **Bonding curve:** A pricing rule used in LOG Market. The price rises along a curve as more of a token is bought. When enough funds are raised, the token moves into an AMM pool.
+* **Central Asset Registry:** The asset database at `swap.uselog.xyz/api/assets`. It lists ERC-20 tokens, native LOG, wrapped assets, IBC tokens, LP tokens and NFTs.
+* **Fee Collector (planned):** A contract that gathers protocol fees from LOG Swap, LOG Studio, bridges and farming, and splits them between xLOG stakers, LOG buyback and burn, validators and the grant treasury.
+* **CometBFT:** The consensus engine of LOG Chain. Blocks finalize immediately.
+* **Cosmos EVM:** The module that runs Ethereum transactions (`0x...`), EIP-1559 fees and Solidity contracts on Cosmos SDK state.
+* **IBC (Inter-Blockchain Communication):** The protocol that moves tokens and messages between LOG Chain and other Cosmos chains.
+* **LP token (UNI-V2):** The token you receive for adding liquidity. It represents your share of the pool and the 0.30% swap fees the pool has earned.
+* **Price confidence:** A label on each USD price: `high`, `medium`, `low` or `unavailable`. It reflects pool depth and agreement between outside sources.
+* **Slippage tolerance:** The largest price change you accept between the quote and the final trade (`0.1%`, `0.5%`, `1.0%` or a custom value).
+* **WLOG (Wrapped LOG):** The ERC-20 version of LOG, at `0xDEA58ba8D4C6DDdf2795c75aCA45Cf97Df953584`. Pools use it because they trade ERC-20 tokens.
+* **xLOG (planned):** A non-transferable escrowed token you get by locking LOG. It gives a share of fees and a say in governance.

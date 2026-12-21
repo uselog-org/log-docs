@@ -1,7 +1,4 @@
 ---
-description: >-
-  Chain IDs, public endpoints, verified contract addresses and IBC channels for
-  LOG Chain mainnet (EVM chain ID 76401).
 keywords:
   - chain id
   - '76401'
@@ -11,80 +8,60 @@ keywords:
   - logchain-1
   - WLOG address
   - IBC channel
+description: >-
+  Chain IDs, public endpoints, verified contract addresses and IBC channels for
+  LOG Chain mainnet (EVM chain ID 76401).
 icon: network-wired
 ---
 
-# Network Coordinates & Contracts
+# Network & Contracts
 
-Canonical production parameters and verified smart-contract deployments for **LOG Chain Mainnet**. Always double-check Chain ID and contract addresses before signing transactions.
+Network settings and verified contracts for LOG Chain mainnet. Check the chain ID and contract addresses before you sign a transaction.
 
-***
+## Network
 
-## 1. Network Identifiers
+| Parameter               | Value                               |
+| ----------------------- | ----------------------------------- |
+| Chain name              | LOG Chain                           |
+| Cosmos chain ID         | `logchain-1`                        |
+| EVM chain ID            | `76401` (`0x12a71`)                 |
+| Native token            | `LOG` (18 decimals)                 |
+| Base denom              | `alog` (1 LOG = 10^18 alog)         |
+| Bech32 prefixes         | `log` / `logvaloper` / `logvalcons` |
+| Coin type (BIP-44)      | `60`                                |
+| Genesis block timestamp | `2026-12-12T23:09:12.713386965Z`    |
 
-| Parameter                     | Value                                  |
-| ----------------------------- | -------------------------------------- |
-| **Chain Name**                | LOG Chain                              |
-| **Cosmos Chain ID**           | `logchain-1`                           |
-| **EVM Chain ID**              | `76401` (`0x12a71`)                    |
-| **Native Token**              | `LOG` (`18` decimals)                  |
-| **Native Cosmos Base Denom**  | `alog` (`1 LOG = 10^18 alog`)          |
-| **Bech32 Account Prefix**     | `log` / `logvaloper` / `logvalcons`    |
-| **Coin Type (BIP-44)**        | `60` (Ethereum `secp256k1` compatible) |
-| **Genesis Block 1 Timestamp** | `2026-12-12T23:09:12.713386965Z`       |
+## Public endpoints
 
-***
+| Service                   | Endpoint                                      |
+| ------------------------- | --------------------------------------------- |
+| EVM JSON-RPC              | `https://rpc.uselog.xyz`                      |
+| EVM WebSocket             | `wss://ws.uselog.xyz`                         |
+| Cosmos RPC (CometBFT)     | `https://cosmos-rpc.uselog.xyz`               |
+| Cosmos REST               | `https://api.uselog.xyz`                      |
+| Blockscout explorer       | `https://scan.uselog.xyz`                     |
+| Cosmos explorer           | `https://cosmos.explorer.uselog.xyz/logchain` |
+| LOG Swap and market API   | `https://swap.uselog.xyz/api`                 |
+| Live price WebSocket      | `wss://swap.uselog.xyz/ws/prices`             |
+| Token list (Uniswap spec) | `https://swap.uselog.xyz/api/token-list.json` |
 
-## 2. Public Endpoints
+## Contracts
 
-| Service                       | Endpoint                                      |
-| ----------------------------- | --------------------------------------------- |
-| **EVM JSON-RPC (HTTP)**       | `https://rpc.uselog.xyz`                      |
-| **EVM WebSocket**             | `wss://ws.uselog.xyz`                         |
-| **Cosmos CometBFT RPC**       | `https://cosmos-rpc.uselog.xyz`               |
-| **Cosmos REST (LCD)**         | `https://api.uselog.xyz`                      |
-| **Blockscout EVM Explorer**   | `https://scan.uselog.xyz`                     |
-| **Ping.pub Cosmos Explorer**  | `https://cosmos.explorer.uselog.xyz/logchain` |
-| **LOG Swap DEX & Market API** | `https://swap.uselog.xyz/api`                 |
-| **Live Price WebSocket**      | `wss://swap.uselog.xyz/ws/prices`             |
-| **Token List (Uniswap Spec)** | `https://swap.uselog.xyz/api/token-list.json` |
+All contracts below are source-verified on `https://scan.uselog.xyz`.
 
-***
+| Contract          | Role                                               | Address                                      | Block         |
+| ----------------- | -------------------------------------------------- | -------------------------------------------- | ------------- |
+| Multicall3        | Batch EVM reads                                    | `0xcA11bde05977b3631167028862bE2a173976CA11` | Genesis (`0`) |
+| WLOG              | Wrapped LOG (18 decimals)                          | `0xDEA58ba8D4C6DDdf2795c75aCA45Cf97Df953584` | `52978`       |
+| UniswapV2Factory  | DEX factory                                        | `0x9a5979ECB335e8CDdA610ED13814D34926F2Ffa7` | `52979`       |
+| UniswapV2Router02 | Swap and liquidity router                          | `0x670C9835D44cF26365406cE0E3667984e9e4ed3F` | `52980`       |
+| USDC              | IBC USD Coin (6 decimals), backed by Injective IBC | `0xdC283faA69626Bd371C18cCD0f60f1714b1790b8` | -             |
+| MUZ               | Muz Coin (18 decimals)                             | `0x0a55f6B96458c9e53EE1f32b2170A75814b35bcC` | -             |
+| MUZ / WLOG pair   | UNI-V2 LP token                                    | `0xFAbd7005CB1A913Ca960f9e5A14137191Da1A806` | `56577`       |
+| USDC / WLOG pair  | UNI-V2 LP token                                    | `0xcb6aa912AEd3DDe3515f9A9b1d24F482d71b5D13` | `87626`       |
 
-## 3. Verified Core & Ecosystem Contracts (EVM `76401`)
+## IBC channel
 
-All contracts below are source-verified on `https://scan.uselog.xyz`:
-
-| Contract              | Symbol / Role       | EIP-55 Address                               | Block         | Notes                                                 |
-| --------------------- | ------------------- | -------------------------------------------- | ------------- | ----------------------------------------------------- |
-| **Multicall3**        | Canonical Multicall | `0xcA11bde05977b3631167028862bE2a173976CA11` | Genesis (`0`) | Standard batch EVM reads                              |
-| **Wrapped LOG**       | `WLOG` (18 dec)     | `0xDEA58ba8D4C6DDdf2795c75aCA45Cf97Df953584` | `52978`       | 1:1 backed wrapped native `LOG`                       |
-| **UniswapV2Factory**  | Core DEX Factory    | `0x9a5979ECB335e8CDdA610ED13814D34926F2Ffa7` | `52979`       | Permissionless constant-product pairs                 |
-| **UniswapV2Router02** | Swap & LP Router    | `0x670C9835D44cF26365406cE0E3667984e9e4ed3F` | `52980`       | Multi-hop routing & native LOG unwrap                 |
-| **IBC USD Coin**      | `USDC` (6 dec)      | `0xdC283faA69626Bd371C18cCD0f60f1714b1790b8` | —             | Backed by Injective IBC (`channel-0` ↔ `channel-515`) |
-| **Muz Coin**          | `MUZ` (18 dec)      | `0x0a55f6B96458c9e53EE1f32b2170A75814b35bcC` | —             | Native LOG Chain ecosystem ERC-20                     |
-| **MUZ / WLOG Pair**   | `UNI-V2` LP Token   | `0xFAbd7005CB1A913Ca960f9e5A14137191Da1A806` | `56577`       | Active AMM pool                                       |
-| **USDC / WLOG Pair**  | `UNI-V2` LP Token   | `0xcb6aa912AEd3DDe3515f9A9b1d24F482d71b5D13` | `87626`       | USD stablecoin anchor pool                            |
-
-#### How the core contracts connect
-
-```mermaid
-flowchart LR
-    R["UniswapV2Router02<br/>swap & LP router"] -->|"routes through"| F["UniswapV2Factory"]
-    R -->|"wraps / unwraps native LOG"| W["WLOG"]
-    F -->|"creates"| P1["MUZ / WLOG pair"]
-    F -->|"creates"| P2["USDC / WLOG pair"]
-    P1 --- MUZ["MUZ"]
-    P1 --- W
-    P2 --- USDC["USDC (IBC)"]
-    P2 --- W
-    M["Multicall3<br/>batch EVM reads"]
-```
-
-***
-
-## 4. IBC Channel Reference (Cosmos Layer)
-
-| Counterparty                                    | Local Channel | Counterparty Channel | Asset / Denom Trace                                                                     |
-| ----------------------------------------------- | ------------- | -------------------- | --------------------------------------------------------------------------------------- |
-| **Injective** (`injective-1` / testnet interop) | `channel-0`   | `channel-515`        | `ibc/14769705A983F0CFD52C8574DC283FAA69626BD371C18CCD0F60F1714B1790B8` -> `USDC` ERC-20 |
+| Counterparty              | Local channel | Counterparty channel | Asset                                                                                               |
+| ------------------------- | ------------- | -------------------- | --------------------------------------------------------------------------------------------------- |
+| Injective (`injective-1`) | `channel-0`   | `channel-515`        | `ibc/14769705A983F0CFD52C8574DC283FAA69626BD371C18CCD0F60F1714B1790B8`, mapped to the `USDC` ERC-20 |

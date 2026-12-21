@@ -1,89 +1,43 @@
 ---
-description: >-
-  Quick answers about LOG Chain: tooling, addresses, pricing, what is live today
-  and how to join.
 keywords:
   - metamask
   - 0x vs log1
   - is it live
   - roadmap
   - faq
+description: >-
+  Quick answers about LOG Chain: tooling, addresses, pricing, what is live today
+  and how to join.
 icon: circle-question
 ---
 
 # FAQ
 
-<details>
+**What is LOG Chain?**
 
-<summary>What is LOG Chain?</summary>
+LOG Chain is a Layer 1 blockchain that runs the Cosmos SDK and a full EVM (`logchain-1`, EVM chain ID `76401`). It supports Cosmos IBC and has a shared DEX and asset registry.
 
-LOG Chain is a dual-runtime **Cosmos SDK + full EVM Layer-1 blockchain** (`logchain-1` / EVM Chain ID `76401`) purpose-built as a **Creator & dApp Launch Studio Chain** with native Cosmos IBC interoperability and unified DEX liquidity.
+**Can I use MetaMask, Foundry and Hardhat?**
 
-</details>
+Yes. LOG Chain is EVM compatible (`chainId: 76401`, `coin_type: 60`), and `Multicall3` was deployed at genesis (`0xcA11bde05977b3631167028862bE2a173976CA11`). You can deploy Solidity contracts, verify source code on [scan.uselog.xyz](https://scan.uselog.xyz), and sign with MetaMask, Rabby or WalletConnect.
 
-<details>
+**Why do I have a `0x...` address and a `log1...` address?**
 
-<summary>Can I use MetaMask and standard Solidity tools like Foundry and Hardhat?</summary>
+They are two encodings of the same public key hash (`ethsecp256k1`). Smart contracts, MetaMask and Blockscout use the `0x...` form. Cosmos modules (staking, governance, IBC relayers) use the `log1...` Bech32 form.
 
-Yes. LOG Chain runs full EVM compatibility (`chainId: 76401`, `coin_type: 60`) with `Multicall3` pre-deployed at genesis (`0xcA11bde05977b3631167028862bE2a173976CA11`). You can deploy Solidity contracts, verify source code on [scan.uselog.xyz](https://scan.uselog.xyz), and sign transactions via MetaMask, Rabby, or WalletConnect.
+**How are USD prices calculated on LOG Swap and Blockscout?**
 
-</details>
+A single price engine (`swap.uselog.xyz/api/prices`) combines CoinGecko, Coinbase and DefiLlama with live AMM pools (`USDC/WLOG`, `MUZ/WLOG`). Prices are filtered by minimum pool size and labeled `high`, `medium`, `low` or `unavailable`. Thin pools that are easy to manipulate are never shown as authoritative USD prices.
 
-<details>
+**What is live today?**
 
-<summary>Why do I have both a <code>0x...</code> address and a <code>log1...</code> address?</summary>
+* Live: LOG Chain (`logchain-1` / `76401`), CometBFT proof-of-stake, the Injective IBC `USDC` bridge (`channel-0`), LOG Swap (`swap.uselog.xyz`), the Blockscout and Ping.pub explorers, the Asset Registry and price engine, and the intake portals (`join.uselog.xyz`).
+* Planned (V2 to V3): LOG Studio (token factory and app builder), LOG Market (bonding-curve launchpad), xLOG fee sharing, LP farming gauges, the Fee Collector, and the Ethereum and Bitcoin bridges.
 
-They are two encodings of the same underlying `secp256k1` public key hash (`ethsecp256k1`). Smart contracts, MetaMask, and Blockscout use the `0x...` hex representation, while Cosmos modules (staking, governance, IBC relayers) use `log1...` Bech32 encoding.
+Check [Network & Contracts](../overview/network-and-contracts.md) for verified contract addresses.
 
-</details>
+**Where can developers and validators apply?**
 
-<details>
-
-<summary>How are USD prices calculated on LOG Swap and Blockscout?</summary>
-
-Prices are served by a single **Central Price Engine** (`swap.uselog.xyz/api/prices`) combining CoinGecko, Coinbase, and DefiLlama external oracle feeds with live AMM liquidity pools (`USDC/WLOG`, `MUZ/WLOG`), filtered by strict minimum TVL confidence gates (`high`, `medium`, `low`, `unavailable`). Thin or easily manipulated pools are never promoted as authoritative USD market prices.
-
-</details>
-
-<details>
-
-<summary>Are LOG Studio, LOG Market, xLOG, and the Ethereum/Bitcoin bridges live right now?</summary>
-
-* **Live on Mainnet today:** LOG Chain L1 (`logchain-1` / `76401`), CometBFT PoS consensus, Injective IBC `USDC` bridge (`channel-0`), LOG Swap AMM (`swap.uselog.xyz`), Blockscout Explorer (`scan.uselog.xyz`), Ping.pub Cosmos Explorer, Central Asset Registry & USD Price Engine, and Ecosystem Intake Portals (`join.uselog.xyz`).
-* **Active Roadmap (V2–V3):** `LOG Studio` (No-Code Token Factory & dApp Builder), `LOG Market` (Bonding-Curve Launchpad), `xLOG` escrowed fee-sharing, LP Farming Gauges, the `Centralized Fee Collector`, and Ethereum/Bitcoin canonical bridges. Always check [Network Coordinates](../overview/network-and-contracts.md) for verified live contract addresses.
-
-```mermaid
-flowchart LR
-    subgraph LIVE["Live on mainnet today"]
-        L1["LOG Chain L1 · CometBFT PoS"]
-        L2["Injective IBC USDC bridge"]
-        L3["LOG Swap AMM"]
-        L4["Blockscout & Ping.pub explorers"]
-        L5["Asset Registry & USD Price Engine"]
-        L6["join.uselog.xyz portals"]
-    end
-    subgraph RM["Active roadmap V2 - V3"]
-        R1["LOG Studio & LOG Market"]
-        R2["xLOG fee sharing"]
-        R3["LP farming gauges"]
-        R4["Centralized Fee Collector"]
-        R5["Ethereum & Bitcoin bridges"]
-    end
-    LIVE --> RM
-    classDef live fill:#0f766e,stroke:#2dd4bf,color:#ffffff
-    classDef planned fill:#92400e,stroke:#fbbf24,color:#ffffff
-    class L1,L2,L3,L4,L5,L6 live
-    class R1,R2,R3,R4,R5 planned
-```
-
-</details>
-
-<details>
-
-<summary>Where can developers and validators apply to join the ecosystem?</summary>
-
-* **General Updates & Waitlist:** [https://join.uselog.xyz](https://join.uselog.xyz)
-* **Builders & Studio Cohort:** [https://join.uselog.xyz/developers](https://join.uselog.xyz/developers)
-* **Validator Node Operators:** [https://join.uselog.xyz/validators](https://join.uselog.xyz/validators)
-
-</details>
+* Waitlist and updates: [join.uselog.xyz](https://join.uselog.xyz)
+* Builders and Studio: [join.uselog.xyz/developers](https://join.uselog.xyz/developers)
+* Validators: [join.uselog.xyz/validators](https://join.uselog.xyz/validators)
